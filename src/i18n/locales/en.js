@@ -62,6 +62,7 @@ const messages = {
       "Mechanic performing bicycle tune-up and bike repair service in Atlanta",
     tabTuneUps: "Tune Ups",
     tabServices: "Services",
+    pricesSubjectToChange: "* Prices are subject to change.",
     contactText: "Text:",
     contactEmail: "Email:",
     contactLocation: "Location:",

@@ -49,9 +49,9 @@
           "task": "Saddle greased"
         }
       ],
-      "price": 120,
-      "roadPrice": 135,
-      "ebikePrice": 155
+      "price": 150,
+      "roadPrice": 165,
+      "ebikePrice": 185
     },
     {
       "id": 3,

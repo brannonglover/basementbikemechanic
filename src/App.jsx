@@ -182,6 +182,17 @@ const ReviewsSection = styled.section`
   }
 `;
 
+const PriceNote = styled.p`
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+  max-width: ${({ theme }) => theme.maxWidth.content};
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.text};
+  opacity: 0.75;
+`;
+
 const MyEmail = styled.div`
   padding: 3rem 1.5rem 2rem;
   font-size: 1.125rem;
@@ -401,13 +412,13 @@ function HomePage({ width, view, switchViews }) {
           </ViewButton>
           {view === 'tuneup' && (
             <>
-              <ServiceHeader>{ config.service_header }</ServiceHeader>
+              <ServiceHeader>{ config.service_header }*</ServiceHeader>
               <MobileTuneUpsSelect services={config.services} />
             </>
           )}
           {view === 'service' && (
           <>
-            <ServiceHeader>{ config.additional_services }</ServiceHeader>
+            <ServiceHeader>{ config.additional_services }*</ServiceHeader>
             <IndividualServices>
               {config.individual_services.map(item => <IndividualBox services={item} key={item.id} />)}
             </IndividualServices>
@@ -416,17 +427,18 @@ function HomePage({ width, view, switchViews }) {
         </>
       ) : (
         <>
-          <ServiceHeader>{ config.service_header }</ServiceHeader>
+          <ServiceHeader>{ config.service_header }*</ServiceHeader>
           <MyServices>
             {config.services.map(item => <ServiceBox services={item} key={item.id} />)}
           </MyServices>
           <BreakLine/>
-          <ServiceHeader>{ config.additional_services }</ServiceHeader>
+          <ServiceHeader>{ config.additional_services }*</ServiceHeader>
           <IndividualServices>
             {config.individual_services.map(item => <IndividualBox services={item} key={item.id} />)}
           </IndividualServices>
         </>
       )}
+      <PriceNote>{t("home.pricesSubjectToChange")}</PriceNote>
       <MyEmail>
         {t("home.contactText")} <a href={`tel:${config.phone}`} onClick={() => posthog.capture('contact_clicked', { method: 'phone' })}>{config.phone}</a><br />
         {t("home.contactEmail")} <a href={`mailto:${config.email}`} onClick={() => posthog.capture('contact_clicked', { method: 'email' })}>{config.email}</a><br />
