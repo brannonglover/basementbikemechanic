@@ -417,11 +417,11 @@ function isHeicFile(file) {
 }
 
 // Safari decodes HEIC natively; Chrome/Firefox/Edge don't, so convert those to JPEG first.
-// heic2any is loaded on demand so it doesn't bloat the main bundle.
+// heic-to (a maintained libheif build that handles current iPhone photos) is loaded
+// on demand so it doesn't bloat the main bundle.
 async function heicToJpegBlob(file) {
-  const { default: heic2any } = await import("heic2any");
-  const result = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
-  return Array.isArray(result) ? result[0] : result;
+  const { heicTo } = await import("heic-to");
+  return heicTo({ blob: file, type: "image/jpeg", quality: 0.92 });
 }
 
 async function compressAnyImage(file) {

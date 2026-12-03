@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.js": "/static/js/main.dba3a9ec.js",
-    "static/js/833.41b07bae.chunk.js": "/static/js/833.41b07bae.chunk.js",
+    "main.js": "/static/js/main.765dcb99.js",
+    "static/js/795.54343085.chunk.js": "/static/js/795.54343085.chunk.js",
     "static/media/header-image.jpeg": "/static/media/header-image.e4ed5d67e9518069f323.jpeg",
     "static/media/close-up-hand-repairing-bike.jpg": "/static/media/close-up-hand-repairing-bike.def281f9985425aee7b7.jpg",
     "index.html": "/index.html",
-    "main.dba3a9ec.js.map": "/static/js/main.dba3a9ec.js.map",
-    "833.41b07bae.chunk.js.map": "/static/js/833.41b07bae.chunk.js.map"
+    "main.765dcb99.js.map": "/static/js/main.765dcb99.js.map",
+    "795.54343085.chunk.js.map": "/static/js/795.54343085.chunk.js.map"
   },
   "entrypoints": [
-    "static/js/main.dba3a9ec.js"
+    "static/js/main.765dcb99.js"
   ]
 }
