@@ -1,6 +1,6 @@
 const BIKES_STORAGE_KEY = 'basementbikemechanic_bikes';
-const BIKES_API_URL = "/.netlify/functions/bikes";
-const ADMIN_AUTH_API_URL = "/.netlify/functions/admin-auth";
+const BIKES_API_URL = "/api/bikes";
+const ADMIN_AUTH_API_URL = "/api/admin-auth";
 const FETCH_RETRIES = 2;
 const FETCH_RETRY_DELAY_MS = 600;
 
