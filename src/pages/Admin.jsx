@@ -408,8 +408,29 @@ const ImagePreview = styled.div`
 function looksLikeImageFile(file) {
   if (file.type.startsWith("image/")) return true;
   // Drag-and-drop from Desktop / some OS folders omits MIME type.
-  if (!file.type && /\.(jpe?g|png|webp|gif|bmp|avif)(\?|$)/i.test(file.name)) return true;
+  if (!file.type && /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)(\?|$)/i.test(file.name)) return true;
   return false;
+}
+
+function isHeicFile(file) {
+  return /^image\/hei[cf](-sequence)?$/i.test(file.type) || /\.hei[cf]$/i.test(file.name || "");
+}
+
+// Safari decodes HEIC natively; Chrome/Firefox/Edge don't, so convert those to JPEG first.
+// heic2any is loaded on demand so it doesn't bloat the main bundle.
+async function heicToJpegBlob(file) {
+  const { default: heic2any } = await import("heic2any");
+  const result = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 });
+  return Array.isArray(result) ? result[0] : result;
+}
+
+async function compressAnyImage(file) {
+  try {
+    return await compressImage(file);
+  } catch (err) {
+    if (!isHeicFile(file)) throw err;
+    return compressImage(await heicToJpegBlob(file));
+  }
 }
 
 const MAX_PX = 1200;
@@ -670,7 +691,7 @@ function Admin() {
     let failed = 0;
     for (const file of imageFiles) {
       try {
-        added.push(await compressImage(file));
+        added.push(await compressAnyImage(file));
       } catch {
         failed += 1;
       }
@@ -893,7 +914,7 @@ function Admin() {
             >
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,.heic,.heif"
                 multiple
                 onChange={handleFileSelect}
               />
